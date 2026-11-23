@@ -1,3 +1,4 @@
+from httpx import options
 from sqlalchemy.orm import Session
 from core.models import ScenarioLLMResponse, ScenarioNodeLLM
 from core.config import settings
@@ -7,7 +8,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
 from core.prompts import SCENARIO_PROMPT
-from models.scenario import Scenario
+from models.scenario import Scenario, ScenarioNode
 
 
 class RolePlayGenerator:
@@ -15,6 +16,7 @@ class RolePlayGenerator:
     @classmethod
     def _get_llm(cls):
         return ChatOpenAI(model="gpt-4-turbo")
+
 
     @classmethod
     def generate_scenario(cls, db: Session, session_id:str, theme: str="salary negotiation")->Scenario:
@@ -48,7 +50,40 @@ class RolePlayGenerator:
         if isinstance(root_node_data, dict):
             root_node_data = ScenarioNodeLLM.model_validate(root_node_data)
 
-        # TODO: process data
+        cls._process_scenario_node(db, scenario_db.id, root_node_data,is_root=True)
 
         db.commit()
         return scenario_db
+
+
+    @classmethod
+    def _process_scenario_node(cls, db: Session, scenario_id: int, node_data: ScenarioNodeLLM, is_root: bool= False)->ScenarioNode:
+        node= ScenarioNode(
+            scenario_id=scenario_id,
+            content=node_data.content if hasattr(node_data, "content") else node_data["content"],
+            is_root=is_root,
+            is_ending=node_data.isEnding if hasattr(node_data, "isEnding") else node_data["isEnding"],
+            is_winning_ending=node_data.isWinningEnding if hasattr(node_data, "isWinningEnding") else node_data["isWinningEnding"],
+            options = []
+        )
+
+        db.add(node)
+        db.flush()
+
+        if not node.is_ending and (hasattr(node_data, "options") and node_data.options):
+            options_list=[]
+            for option_data in node_data.options:
+                next_node = option_data.nextNode
+
+                if isinstance(next_node, dict):
+                    next_node = ScenarioNodeLLM.model_validate(next_node)
+                    
+                    child_node=cls._process_scenario_node(db, scenario_id, next_node, False)
+                    options_list.append({
+                        "text": option_data.text,
+                        "node_id":child_node.id
+                    })
+
+            node.options=options_list
+
+
