@@ -11,7 +11,7 @@ class ScenarioJobResponse(BaseModel):
     job_id: str
     status: str
     created_at: datetime
-    story_id: Optional[int] = None
+    scenario_id: Optional[int] = None
     completed_at: Optional[datetime] = None
     error: Optional[str] = None
 

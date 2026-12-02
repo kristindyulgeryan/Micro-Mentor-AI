@@ -70,7 +70,7 @@ def generate_scenario_task(job_id: str, theme:str, session_id: str):
             job.status = "processing"
             db.commit()
 
-            scenario = RolePlayGenerator.generate_scenario(theme)
+            scenario = RolePlayGenerator.generate_scenario(db,session_id, theme)
 
             job.scenario_id = scenario.id
             job.status = "completed"

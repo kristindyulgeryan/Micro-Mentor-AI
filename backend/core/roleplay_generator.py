@@ -1,7 +1,6 @@
-from httpx import options
 from sqlalchemy.orm import Session
 from core.models import ScenarioLLMResponse, ScenarioNodeLLM
-from core.config import settings
+
 
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -9,13 +8,16 @@ from langchain_core.output_parsers import PydanticOutputParser
 
 from core.prompts import SCENARIO_PROMPT
 from models.scenario import Scenario, ScenarioNode
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class RolePlayGenerator:
 
     @classmethod
     def _get_llm(cls):
-        return ChatOpenAI(model="gpt-4-turbo")
+        return ChatOpenAI(model="gpt-4o-mini")
 
 
     @classmethod
@@ -85,5 +87,8 @@ class RolePlayGenerator:
                     })
 
             node.options=options_list
+
+        db.flush()
+        return node
 
 
