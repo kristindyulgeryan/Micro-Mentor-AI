@@ -97,4 +97,18 @@ def get_complete_scenario(scenario_id: int, db:Session = Depends(get_db)):
     return complete_scenario
 
 def build_complete_scenario_tree(db: Session, scenario: Scenario) -> CompleteScenarioResponse:
-    pass
+    nodes = db.query(ScenarioNode).filter(ScenarioNode.scenario_id == scenario.id).all()
+    
+    node_dict ={}
+    for node in nodes:
+        node_response = CompleteScenarioNodeResponse(
+            id = node.id,
+            content=node.content,
+            is_ending=node.is_ending,
+            is_winning_ending=node.is_winning_ending,
+            options=node.options
+        )
+
+        node_dict[node.id] = node_response
+
+    root_node = next((node for node in nodes if node.is_root), None)
