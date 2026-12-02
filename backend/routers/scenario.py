@@ -12,6 +12,7 @@ from schemas.scenario import (
     CompleteScenarioResponse, CompleteScenarioNodeResponse, CreateScenarioRequest
 )
 from schemas.job import ScenarioJobResponse
+from core.roleplay_generator import RolePlayGenerator
 
 router = APIRouter(
     prefix="/scenarios",
@@ -69,9 +70,9 @@ def generate_scenario_task(job_id: str, theme:str, session_id: str):
             job.status = "processing"
             db.commit()
 
-            scenario = {} # TODO: generate scenario
+            scenario = RolePlayGenerator.generate_scenario(theme)
 
-            job.scenario_id = 1  # TODO: update scenario
+            job.scenario_id = scenario.id
             job.status = "completed"
             job.completed_at = datetime.now()
             db.commit()
