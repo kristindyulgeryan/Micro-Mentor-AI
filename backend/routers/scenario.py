@@ -112,3 +112,14 @@ def build_complete_scenario_tree(db: Session, scenario: Scenario) -> CompleteSce
         node_dict[node.id] = node_response
 
     root_node = next((node for node in nodes if node.is_root), None)
+    if not root_node:
+        raise HTTPException(status_code=500, detail="Scenario root node not found")
+    return CompleteScenarioNodeResponse(
+        id=scenario.id,
+        title=scenario.title,
+        session_id=scenario.session_id,
+        created_at=scenario.created_at,
+        root_node=node_dict[root_node.id],
+        all_nodes=node_dict
+    )
+
