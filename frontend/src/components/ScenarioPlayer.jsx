@@ -1,4 +1,4 @@
-import {useState, useeffect} from 'react'
+import {useState, useEffect} from 'react'
 
 
 function ScenarioPlayer({scenario,onNewScenario}){
@@ -7,5 +7,39 @@ function ScenarioPlayer({scenario,onNewScenario}){
     const[options,setOptions]=useState([])
     const[isEnding,setIsEnding]=useState(false)
     const [isSuccessfulOutcome, setisSuccessfulOutcome] = useState(false)
+
+    useEffect(()=>{
+        if(scenario && scenario.root_node){
+            const rootNodeId=scenario.root_node.id
+            setCurrentNodeId(rootNodeId)
+        }
+    },[scenario])
+
+    useEffect(()=>{
+if(currentNodeId && scenario && scenario.all_nodes){
+    const node= scenario.all_nodes[currentNodeId]
+    setCurrentNode(node)
+    setIsEnding(node.is_ending)
+    setisSuccessfulOutcome(node.is_successful_outcome)
+
+    if(!node.is_ending && node.options && node.options.length > 0){
+        setOptions(node.options)
+    } else{
+        setOptions([])
+    }
+}
+
+    },[currentNodeId,scenario])
+
+
+    const chooseOption=(optionId)=>{
+        setCurrentNodeId(optionId)
+    }
+    
+    const restartScenario=()=>{
+        if(scenario && scenario.root_node){
+            setCurrentNodeId(scenario.root_node.id)
+                }    
+    }
 
 }
