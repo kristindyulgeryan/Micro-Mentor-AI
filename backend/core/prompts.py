@@ -28,14 +28,14 @@ SCENARIO_JSON_STRUCTURE = """
             "rootNode": {
                 "content": "The starting workplace situation",
                 "isEnding": false,
-                "isWinningEnding": false,
+                "isSuccessfulOutcome": false,
                 "options": [
                     {
                         "text": "Option 1 communication text",
                         "nextNode": {
                             "content": "What happens after option 1",
                             "isEnding": false,
-                            "isWinningEnding": false,
+                            "isSuccessfulOutcome": false,
                             "options": [
                                 // More nested options
                             ]

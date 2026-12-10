@@ -24,7 +24,7 @@ class ScenarioNode(Base):
     content = Column(String)
     is_root = Column(Boolean, default=False)
     is_sending = Column(Boolean, default=False)
-    is_winning_ending=Column(Boolean, default=False)
+    is_successful_outcome=Column(Boolean, default=False)
     options = Column(JSON, default=list)
 
     scenario = relationship(argument="Scenario", back_populates="nodes")

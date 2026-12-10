@@ -105,7 +105,7 @@ def build_complete_scenario_tree(db: Session, scenario: Scenario) -> CompleteSce
             id = node.id,
             content=node.content,
             is_ending=node.is_ending,
-            is_winning_ending=node.is_winning_ending,
+            is_successful_outcome=node.is_successful_outcome,
             options=node.options
         )
 

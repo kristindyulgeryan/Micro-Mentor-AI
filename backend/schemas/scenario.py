@@ -10,7 +10,7 @@ class ScenarioOptionsSchema(BaseModel):
 class ScenarioNodeBase(BaseModel):
     content:str
     is_ending: bool = False
-    is_winning_ending:bool = False
+    is_successful_outcome:bool = False
 
 
 class CompleteScenarioNodeResponse(ScenarioNodeBase):

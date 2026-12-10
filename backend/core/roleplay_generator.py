@@ -65,7 +65,7 @@ class RolePlayGenerator:
             content=node_data.content if hasattr(node_data, "content") else node_data["content"],
             is_root=is_root,
             is_ending=node_data.isEnding if hasattr(node_data, "isEnding") else node_data["isEnding"],
-            is_winning_ending=node_data.isWinningEnding if hasattr(node_data, "isWinningEnding") else node_data["isWinningEnding"],
+            is_successful_outcome=node_data.isSuccessfulOutcome if hasattr(node_data, "isSuccessfulOutcome") else node_data["isSuccessfulOutcome"],
             options = []
         )
 

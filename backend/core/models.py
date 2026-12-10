@@ -9,7 +9,7 @@ class ScenarioOptionLLM(BaseModel):
 class ScenarioNodeLLM(BaseModel):
     content: str=Field(description="The main content of the scenario node")
     isEnding: bool = Field(description="Whether this node is an ending node")
-    isWinningEnding: bool = Field(description="Whether this node is a winning ending node")
+    isSuccessfulOutcome: bool = Field(description="Whether this node is a winning ending node")
     options: Optional[List[ScenarioOptionLLM]] = Field(default=None,description="The options for this node")
 
 class ScenarioLLMResponse(BaseModel):
