@@ -42,4 +42,18 @@ if(currentNodeId && scenario && scenario.all_nodes){
                 }    
     }
 
+    return <div className="scenario-player">
+        <header className="scenario-header">
+            <h2>{scenario.title}</h2>
+        </header>
+        <div className="scenario-content">
+            {currentNode && <div className="scenario-node">
+                <p>{currentNode.content}</p>
+                {isEnding? <div className="scenario-ending">
+                    <h3>{isSuccessfulOutcome? "Successful Outcome": "Scenario Ended"}</h3>
+                </div>}
+                </div>}
+        </div>
+    </div>
+
 }

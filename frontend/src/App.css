@@ -63,6 +63,19 @@
   background-color: var(--bg-surface);
 }
 
+.scenario-ending {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scenario-ending h3 {
+  font-size: 1.15rem;
+}
+
 /* Buttons */
 button {
   padding: 0.75rem 1.25rem;
@@ -123,9 +136,22 @@ button:disabled {
 }
 
 /* Scenario Player & Options */
+.scenario-header {
+  margin-bottom: 1.25rem;
+}
+
 .scenario-content {
   font-size: 1.05rem;
   margin-bottom: 1.5rem;
+}
+
+.scenario-node p {
+  margin-bottom: 1.25rem;
+}
+
+.scenario-options h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
 }
 
 .options-list {
@@ -147,8 +173,28 @@ button:disabled {
   border-color: var(--accent);
 }
 
+.scenario-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.reset-button,
+.new-scenario-button {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.reset-button:hover:not(:disabled),
+.new-scenario-button:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: var(--accent);
+}
+
 /* Error Message */
-.error-message {
+.error-text {
   margin-top: 1rem;
   padding: 0.75rem 1rem;
   border-radius: 8px;
