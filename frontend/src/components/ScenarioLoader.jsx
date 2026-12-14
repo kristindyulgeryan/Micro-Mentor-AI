@@ -2,6 +2,7 @@ import {useState, useEffect} from 'react'
 import {useParams, useNavigate} from 'react'
 import axios from 'axios'
 import LoadingStatus from './LoadingStatus'
+import ScenarioPlayer from "./ScenarioPlayer"
 
 
 const API_BASE_URL = "/api"
@@ -45,16 +46,23 @@ function ScenarioLoader() {
         return <LoadingStatus theme={"scenario"}/>
     }
 
-    if(error){
-        return <div className="error-text">
-            <h2>Scenario Not Found</h2>
-            <p>{error}</p>
-            <button onClick={createNewScenario}>Go to Scenario generator</button>
-        </div>
+    if (error) {
+        return (
+            <div className="card">
+                <div className="error-text">
+                    <h2>Scenario Not Found</h2>
+                    <p>{error}</p>
+                </div>
+                <button onClick={createNewScenario}>Go to Scenario generator</button>
+            </div>
+        )
     }
+    
 
     if(scenario){
-        return <div className="card"></div>
+        return <div>
+            <ScenarioPlayer scenario={scenario} onNewScenario={createNewScenario}/>
+        </div>
     }
 }
 
