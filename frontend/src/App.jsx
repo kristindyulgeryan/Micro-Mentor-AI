@@ -1,11 +1,22 @@
 import './App.css'
+import {BrowserRouter as Router, Routes, Route} from "react-router-dom"
+import ScenarioLoader from "./components/ScenarioLoader"
 
 function App() {
 
   return (
-    <>
-      
-    </>
+    <Router>
+      <div className="app-container">
+         <header>
+          <h1>Interactive Mentor Genreator</h1>
+         </header>
+          <main>
+            <Routes>
+              <Route path={"/scenario/:id"} element={<ScenarioLoader/>}/>
+            </Routes>
+          </main>
+      </div>
+    </Router>
   )
 }
 
