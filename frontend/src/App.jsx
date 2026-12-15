@@ -1,6 +1,6 @@
 import './App.css'
 import {BrowserRouter as Router, Routes, Route} from "react-router-dom"
-import ScenarioLoader from "./components/ScenarioLoader"
+import ScenarioLoader from "./components/ScenarioLoader.jsx"
 // import ScenarioGenerator from "./components/ScenarioGenerator"
 
 function App() {
