@@ -8,10 +8,11 @@ function App() {
     <Router>
       <div className="app-container">
          <header>
-          <h1>Interactive Mentor Genreator</h1>
+          <h1>Interactive Mentor Generator</h1>
          </header>
           <main>
             <Routes>
+              
               <Route path={"/scenario/:id"} element={<ScenarioLoader/>}/>
             </Routes>
           </main>
