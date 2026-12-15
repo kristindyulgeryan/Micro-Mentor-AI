@@ -1,7 +1,7 @@
 import './App.css'
 import {BrowserRouter as Router, Routes, Route} from "react-router-dom"
 import ScenarioLoader from "./components/ScenarioLoader"
-import ScenarioGenerator from "./components/ScenarioGenerator"
+// import ScenarioGenerator from "./components/ScenarioGenerator"
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
         </header>
         <main>
           <Routes>
-            <Route path={"/"} element={<ScenarioGenerator/>}/>
+            {/* <Route path={"/"} element={<ScenarioGenerator/>}/> */}
             <Route path={"/scenarios/:id"} element={<ScenarioLoader/>}/>
           </Routes>
         </main>
