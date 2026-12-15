@@ -23,7 +23,7 @@ class ScenarioNode(Base):
     scenario_id=Column(Integer, ForeignKey("scenarios.id"), index=True)
     content = Column(String)
     is_root = Column(Boolean, default=False)
-    is_sending = Column(Boolean, default=False)
+    is_ending = Column(Boolean, default=False)
     is_successful_outcome=Column(Boolean, default=False)
     options = Column(JSON, default=list)
 
