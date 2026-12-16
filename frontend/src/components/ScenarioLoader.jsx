@@ -3,9 +3,10 @@ import {useParams, useNavigate} from 'react-router-dom'
 import axios from 'axios'
 import LoadingStatus from './LoadingStatus'
 import ScenarioPlayer from "./ScenarioPlayer"
+import {API_BASE_URL} from "../util.js"
 
 
-const API_BASE_URL = "/api"
+
 
 function ScenarioLoader() {
     const {id} = useParams()
